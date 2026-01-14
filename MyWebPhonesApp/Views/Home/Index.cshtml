@@ -1,8 +1,18 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
-}
+﻿@model List<Phone>
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<h1 class="catalog-title"> Каталог телефонов </>
+
+<ul class="phone-list">
+	@foreach (var phone in Model)
+		{
+			<li class="phone-card">
+				<strong class="phone-name">@phone.Name</strong>
+
+				<div class="phone-info">
+					<span>Цена: @phone.Price</span>
+					<span>Бренд: @phone.Brand.Name</span>
+					<span>Категория: @phone.Category.Name</span>
+				</div>
+			</li>
+		}
+</ul>
