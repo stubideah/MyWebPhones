@@ -1,9 +1,16 @@
-﻿@model List<Phone>
+﻿@model MyWebPhonesApp.ViewModel.HomeDashboardViewModel
 
-<h1 class="catalog-title"> Каталог телефонов </>
+<h1 class="catalog-title"> Каталог телефонов </h1>
+
+<div class="phone-info" style="margin-bottom:16px;">
+	<span>Всего телефонов: <b>@Model.TotalPhones</b></span>
+	<span>Брендов: <b>@Model.TotalBrands</b></span>
+	<span>Категорий: <b>@Model.TotalCategories</b></span>
+</div>
+
 
 <ul class="phone-list">
-	@foreach (var phone in Model)
+		@foreach (var phone in Model.LastPhones)
 		{
 			<li class="phone-card">
 				<strong class="phone-name">@phone.Name</strong>

@@ -1,0 +1,18 @@
+﻿@model MyWebPhonesApp.ViewModel.CatalogDashboardViewModel
+
+<ul class="phone-list">
+	@foreach (var phone in Model.Phones)
+	{
+		<a asp-area="" asp-controller="Detail" asp-action="Show" asp-route-id="@phone.Id">
+			<li class="phone-card">
+				<strong class="phone-name">@phone.Name</strong>
+
+				<div class="phone-info">
+					<span>Цена: @phone.Price</span>
+					<span>Бренд: @phone.Brand.Name</span>
+					<span>Категория: @phone.Category.Name</span>
+				</div>
+			</li>
+		</a>
+	}
+</ul>

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MyWebPhonesApp.Data;
 using MyWebPhonesApp.Models;
+using MyWebPhonesApp.ViewModel;
 
 namespace MyWebPhonesApp.Controllers
 {
@@ -17,12 +18,23 @@ namespace MyWebPhonesApp.Controllers
 
         public async Task<IActionResult> Index()
         {
-            var phones = await _context.Phones
+            var model = new HomeDashboardViewModel()
+            {
+                LastPhones = await _context.Phones
                         .Include(p => p.Brand)
                         .Include(p => p.Category)
-                        .ToListAsync();
+                        .Where(p => p.IsAvailable)
+                        .OrderByDescending(p => p.Name)
+                        .Take(3)
+                        .ToListAsync(),
 
-            return View(phones);
+                TotalPhones = await _context.Phones.CountAsync(),
+                TotalBrands = await _context.Brands.CountAsync(),
+                TotalCategories = await _context.Categories.CountAsync(),
+
+            };
+
+            return View(model);
         }
 
         public IActionResult Privacy()

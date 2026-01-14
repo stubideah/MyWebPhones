@@ -1,0 +1,9 @@
+﻿@model MyWebPhonesApp.Models.Phone
+
+<div class="phone-info">
+    <h2>@Model.Name</h2>
+    <p>@Model.Description</p>
+    <p>Цена: @Model.Price</p>
+    <p>Бренд: @Model.Brand?.Name</p>
+    <p>Категория: @Model.Category?.Name</p>
+</div>
