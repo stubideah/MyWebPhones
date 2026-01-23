@@ -1,9 +1,56 @@
 ﻿@model MyWebPhonesApp.Models.Phone
 
-<div class="phone-info">
-    <h2>@Model.Name</h2>
-    <p>@Model.Description</p>
-    <p>Цена: @Model.Price</p>
-    <p>Бренд: @Model.Brand?.Name</p>
-    <p>Категория: @Model.Category?.Name</p>
+<div class="product-page">
+    <div class="product-card">
+        <div class="product-media">
+            <img class="product-img"
+                 src="@(string.IsNullOrWhiteSpace(Model.ImageUrl) ? "/images/phones/placeholder.png" : Model.ImageUrl)"
+                 alt="@Model.Name" />
+        </div>
+
+        <div class="product-content">
+            <h1 class="product-title">@Model.Name</h1>
+
+            <div class="product-meta">
+                <span class="badge">@Model.Brand?.Name</span>
+                <span class="badge badge-soft">@Model.Category?.Name</span>
+
+                @if (Model.IsAvailable)
+                {
+                    <span class="badge badge-ok">В наличии</span>
+                }
+                else
+                {
+                    <span class="badge badge-bad">Нет в наличии</span>
+                }
+            </div>
+
+            <div class="product-price">
+                @Model.Price.ToString("N2") ₽
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Description))
+            {
+                <p class="product-desc">@Model.Description</p>
+            }
+
+            <div class="specs">
+                <div class="spec"><span>Экран</span><b>@Model.ScreenSize"</b></div>
+                <div class="spec"><span>Память</span><b>@Model.StorageGB GB</b></div>
+                <div class="spec"><span>Цвет</span><b>@Model.Color</b></div>
+                <div class="spec"><span>Остаток</span><b>@Model.StockQuantity</b></div>
+            </div>
+
+            <div class="product-actions">
+                <a class="btn btn-ghost" asp-controller="Catalog" asp-action="Index">← Назад</a>
+
+                <form asp-controller="Cart" asp-action="Add" method="post">
+                    <input type="hidden" name="phoneId" value="@Model.Id" />
+                    <button class="btn" type="submit" @(Model.IsAvailable ? "" : "disabled")>
+                        В корзину
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
 </div>

@@ -24,8 +24,8 @@ namespace MyWebPhonesApp.Controllers
                         .Include(p => p.Brand)
                         .Include(p => p.Category)
                         .Where(p => p.IsAvailable)
-                        .OrderByDescending(p => p.Name)
-                        .Take(3)
+                        .OrderByDescending(p => p.Price)
+                        .Take(6)
                         .ToListAsync(),
 
                 TotalPhones = await _context.Phones.CountAsync(),
