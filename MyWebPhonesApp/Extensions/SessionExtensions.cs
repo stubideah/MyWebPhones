@@ -12,7 +12,7 @@ namespace MyWebPhonesApp.Extensions
         public static T? GetObject<T>(this ISession session, string key)
         {
             var json = session.GetString(key);
-            return json == null ? default : JsonSerializer.Deserialize<T>(json); 
+            return json == null ? default : JsonSerializer.Deserialize<T>(json);
         }
     }
 }

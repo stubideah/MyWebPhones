@@ -73,6 +73,36 @@ header {
             color: var(--accent);
         }
 
+.nav-cart {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    text-decoration: none;
+}
+
+    .nav-cart:hover {
+        border-color: #bbb;
+    }
+
+
+.flash {
+    max-width: 980px;
+    margin: 12px auto;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+}
+
+.flash-success {
+    background: #f0fff4;
+    border-color: #b7ebc6;
+}
+
+
+
 /* ===== Заголовок каталога ===== */
 .catalog-title {
     margin: 22px 0 18px;
@@ -282,20 +312,6 @@ header {
     background: transparent;
     border: 1px solid var(--border);
     text-decoration: none;
-}
-
-@media (max-width: 820px) {
-    .product-card {
-        grid-template-columns: 1fr;
-    }
-
-    .product-img {
-        height: 280px;
-    }
-
-    .specs {
-        grid-template-columns: 1fr;
-    }
 }
 
 

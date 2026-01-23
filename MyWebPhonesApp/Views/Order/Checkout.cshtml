@@ -1,0 +1,14 @@
+﻿<h1>Оформление заказа</h1>
+
+<form asp-action="Checkout" method="post">
+    <label>Имя</label>
+    <input name="CustomerName" required />
+
+    <label>Телефон</label>
+    <input name="Phone" required />
+
+    <label>Адрес</label>
+    <textarea name="Address" required></textarea>
+
+    <button type="submit">Подтвердить заказ</button>
+</form>

@@ -51,6 +51,8 @@ namespace MyWebPhonesApp.Controllers
 
             HttpContext.Session.SetObject(CartKey, cart);
 
+            TempData["Success"] = $"✅ {phone.Name} добавлен в корзину";
+
             return RedirectToAction(nameof(Index));
 
         }
@@ -66,7 +68,6 @@ namespace MyWebPhonesApp.Controllers
 
             HttpContext.Session.SetObject(CartKey, cart);
             return RedirectToAction(nameof(Index));
-
         }
 
         [HttpPost]

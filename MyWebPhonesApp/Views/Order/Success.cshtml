@@ -1,0 +1,13 @@
+﻿@model Order
+
+<h1>Спасибо за заказ!</h1>
+
+<p>Номер заказа: <b>@Model.Id</b></p>
+<p>Сумма: <b>@Model.TotalPrice</b></p>
+
+<ul>
+    @foreach (var item in Model.Items)
+    {
+        <li>@item.PhoneName × @item.Quantity</li>
+    }
+</ul>
